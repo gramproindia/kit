@@ -33,22 +33,13 @@ Plus, in the file's local assets:
 
 ## Run it (designers)
 
-**[Install it from the Figma Community](https://www.figma.com/community/plugin/1692828324805361551)**
-— once the listing clears review, which Figma is currently quoting at a
-few weeks. Until then the steps below are the way to run it, and they are
-short: the build is committed, so there is nothing to compile.
-
-The rest of this file is for running it from source, which is how it is
-developed and how you try a change before publishing one. For that you
-need the **Figma desktop app**; development plugins cannot be imported in
-the browser.
+**[Install it from the Figma Community](https://www.figma.com/community/plugin/1692828324805361551)**,
+in the desktop app or the browser. Then:
 
 1. Create a new Figma design file, e.g. "Grampro Kit".
-2. **Plugins → Development → Import plugin from manifest…** and choose
-   `figma-plugin/manifest.json` from this repository.
-3. **Plugins → Development → Grampro Kit — Design System Generator.**
+2. **Plugins → Grampro Kit → Generate design system.**
    It takes a minute and closes with a summary.
-4. Publish it: **Assets panel → Libraries (book icon) → Publish.** Other files
+3. Publish it: **Assets panel → Libraries (book icon) → Publish.** Other files
    then enable the library and use the components and variables.
 
 ## Exporting for an agent
@@ -77,7 +68,7 @@ Dark mode: select a frame, then in the right panel under **Appearance** set the
 
 ## Mobile design system — iOS & Android (BETA)
 
-**Plugins → Development → Grampro Kit → Generate mobile design system (iOS &
+**Plugins → Grampro Kit → Generate mobile design system (iOS &
 Android) — beta** builds the GramproKit React Native components in the same
 file (or a new one). It is a separate command, so the web pages are untouched.
 
@@ -133,6 +124,13 @@ npm install
 npm run build    # compiles src/*.ts to dist/code.js (committed, so designers don't need Node)
 npm run smoke    # runs both generators (web, then mobile) and the export against a mock Figma API
 ```
+
+To try a change in Figma before publishing it, run the local build as a
+development plugin. This needs the **Figma desktop app**; the browser cannot
+import one. **Plugins → Development → Import plugin from manifest…**, choose
+`figma-plugin/manifest.json`, and the commands appear under **Plugins →
+Development → Grampro Kit**. `community/LISTING.md` covers publishing an
+update.
 
 | File | Purpose |
 | --- | --- |

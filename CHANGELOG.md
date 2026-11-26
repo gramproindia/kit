@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.9.4
+
+### Changed
+
+- **The Figma plugin is live on the Figma Community:**
+  https://www.figma.com/community/plugin/1692828324805361551. Install it from
+  there in the desktop app or the browser; cloning the repository and importing
+  the manifest is no longer needed. The README, the MCP server guide and the
+  plugin's own README now point there, and the "in review" notes are gone.
+- **Agents are told where the plugin is.** The `figma_frame` tool description,
+  its "no Figma token" and "rate limited" messages, and the agent skill now
+  include the plugin's link, so an agent that suggests the plugin can pass it
+  on.
+
+### Documentation
+
+- **pnpm commands on the docs site work.** The package has two binaries, so
+  `pnpm dlx @grampro/kit …` stops with `ERR_PNPM_DLX_MULTIPLE_BINS`. The docs
+  now show `pnpm dlx --package=@grampro/kit grampro-kit …` (and
+  `@grampro/kit@native` for React Native).
+- The docs site serves every page as a static file. The header's version badge
+  no longer asks npm for the latest version, which had turned every page into
+  one re-rendered on the server up to hourly.
+
 ## 2.9.3
 
 `shared` is now 1.8.1.

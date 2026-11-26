@@ -198,12 +198,7 @@ is running.
 
 ## Figma plugin
 
-[**Grampro Kit on the Figma Community**](https://www.figma.com/community/plugin/1692828324805361551)
-
-> In review — Figma is quoting a few weeks. Until it clears, clone this
-> repository and import `figma-plugin/manifest.json` through **Plugins →
-> Development → Import plugin from manifest...** in the Figma desktop app.
-> The build is committed, so there is nothing to compile.
+[**Install Grampro Kit from the Figma Community**](https://www.figma.com/community/plugin/1692828324805361551)
 
 Two jobs. It generates the whole design system inside Figma — 53 variables
 across light and dark, 13 text styles, 38 component sets — and it exports
@@ -225,8 +220,7 @@ The agent reads `index.json` to plan, then builds one screen at a time
 against `figma_frame`, `get_component` and `validate_usage`. It needs no
 Figma API token and makes no network requests of any kind.
 
-Source is in [`figma-plugin/`](figma-plugin/); the published listing is
-what to install.
+Source is in [`figma-plugin/`](figma-plugin/).
 
 ## Agent skill
 

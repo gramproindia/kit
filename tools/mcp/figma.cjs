@@ -21,6 +21,9 @@ const path = require("path");
 /** Figma's own limit is generous; a frame beyond this is unreadable anyway. */
 const MAX_DEPTH = 10;
 
+/** The kit's Figma plugin, so a message that sends someone to it says where it is. */
+const PLUGIN_URL = "https://www.figma.com/community/plugin/1692828324805361551";
+
 // ------------------------------------------------------------------ token
 
 /**
@@ -108,7 +111,7 @@ async function figmaGet(pathname, token) {
         `Figma is rate limiting this token. ${when} Nothing here can shorten it. ` +
           "To carry on now, use the kit's Figma plugin → 'Export selection for an agent' " +
           "and pass the result as `design` — that route reads the file from inside Figma " +
-          "and never calls the API.",
+          `and never calls the API. Install it from ${PLUGIN_URL}`,
       );
     }
     throw new Error(`Figma returned ${res.status}: ${body.slice(0, 160)}`);
@@ -531,7 +534,7 @@ async function figmaFrame({ url, design, designFile, frame, depth }) {
     return {
       error:
         "No Figma token. Two ways forward, and the first needs no credentials: " +
-        "run the kit's Figma plugin → 'Export selection for an agent' and pass the result as `design`. " +
+        `run the kit's Figma plugin (${PLUGIN_URL}) → 'Export selection for an agent' and pass the result as \`design\`. ` +
         "Otherwise create a token at Figma → Settings → Security → Personal access tokens " +
         "(scope: File content, read) and store it with `npx @grampro/kit secret set figma`.",
     };

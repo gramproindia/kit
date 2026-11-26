@@ -18,7 +18,9 @@ and this is stale. When its tools are available:
 - **`validate_usage`** on the JSX before reporting back. It catches props
   invented from memory, which is the one failure a passport cannot prevent.
 - **`figma_frame`** to read a design, from a `designFile` path or a Figma
-  URL, when building from one.
+  URL, when building from one. A `designFile` is the export of the kit's
+  Figma plugin (https://www.figma.com/community/plugin/1692828324805361551),
+  which needs no Figma token.
 
 Neither needs the other installed. Without the server this file is what
 you have, and everything below still applies.
