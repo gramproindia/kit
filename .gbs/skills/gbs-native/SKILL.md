@@ -1,7 +1,7 @@
 ---
 name: gbs-native
 description: Builds React Native UI with the GramproKit native edition (@grampro/kit@native, beta). Use when adding or changing screens in a React Native or Expo app that has a component-lib/ folder with shared/native/.
-autoAttach: ["app/**/*.tsx", "src/**/*.tsx", "components/**/*.tsx", "screens/**/*.tsx"]
+autoAttach: ["**/app/**/*.tsx", "**/src/**/*.tsx", "**/components/**/*.tsx", "**/screens/**/*.tsx"]
 ---
 
 # GBS components for React Native (beta)

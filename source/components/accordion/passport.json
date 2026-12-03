@@ -10,7 +10,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/open.ts",
@@ -204,6 +204,59 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Accordion": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "collapsible",
+        "defaultValue",
+        "iconPosition",
+        "items",
+        "multiple",
+        "onValueChange",
+        "ref",
+        "size",
+        "style",
+        "value",
+        "variant"
+      ],
+      "required": []
+    },
+    "AccordionItem": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "description",
+        "disabled",
+        "icon",
+        "meta",
+        "ref",
+        "style",
+        "title",
+        "value"
+      ],
+      "required": [
+        "title",
+        "value"
+      ],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<AccordionItemSlot, string>> | undefined"
+        },
+        "ref": {
+          "typeText": "Ref<HTMLDetailsElement> | undefined"
+        },
+        "value": {
+          "type": "string",
+          "typeText": "string",
+          "description": "Identifies the panel in the accordion's value."
+        }
+      }
+    }
+  },
   "events": [
     {
       "name": "onValueChange",

@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/count.ts",
       "core/index.ts",
@@ -257,6 +257,82 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Badge": {
+      "props": [
+        "appearance",
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "classNames",
+        "count",
+        "dot",
+        "formatValue",
+        "hidden",
+        "icon",
+        "id",
+        "localeText",
+        "max",
+        "ref",
+        "role",
+        "showZero",
+        "size",
+        "style",
+        "tabIndex",
+        "title",
+        "variant"
+      ],
+      "required": []
+    },
+    "Tag": {
+      "props": [
+        "appearance",
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "classNames",
+        "disabled",
+        "hidden",
+        "icon",
+        "id",
+        "label",
+        "localeText",
+        "onRemove",
+        "ref",
+        "role",
+        "size",
+        "style",
+        "tabIndex",
+        "title",
+        "variant"
+      ],
+      "required": [],
+      "types": {
+        "appearance": {
+          "description": null
+        },
+        "classNames": {
+          "typeText": "Partial<Record<TagSlot, string>> | undefined"
+        },
+        "icon": {
+          "description": "An icon before the label."
+        },
+        "localeText": {
+          "description": null
+        },
+        "size": {
+          "description": null
+        },
+        "variant": {
+          "description": null
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "HTMLAttributes<HTMLSpanElement>",

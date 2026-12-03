@@ -12,7 +12,7 @@
  */
 
 /** Fields that are ALWAYS regenerated. Manual/local may annotate, never replace. */
-const SOURCE_OWNED = new Set(["passportVersion", "source", "inherits", "events", "slots", "states"]);
+const SOURCE_OWNED = new Set(["passportVersion", "source", "members", "inherits", "events", "slots", "states"]);
 
 /** Fields that only manual/local provide. The generator emits empty shells. */
 const AUTHORED = new Set([

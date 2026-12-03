@@ -20,7 +20,7 @@
 const fs = require("fs");
 const path = require("path");
 const { inspect } = require("./baseline.cjs");
-const { compactContract, threeWay, acceptedNames } = require("./contract.cjs");
+const { compactContract, threeWay, acceptedNames, lostFor } = require("./contract.cjs");
 const { scanUsage } = require("./usage.cjs");
 
 const PASSPORT = "passport.json";
@@ -205,6 +205,13 @@ function runDoctor(options) {
     if (mine && row.theirs) {
       const keep = acceptedNames(row.theirs);
       row.lost = new Set([...acceptedNames(mine)].filter((name) => !keep.has(name)));
+      // Per component too: a prop Card loses but Stat keeps is not lost folder-wide.
+      row.lostBy = new Map();
+      for (const component of Object.keys(mine.members || {})) {
+        const lost = lostFor(mine, row.theirs, component);
+        row.lostBy.set(component, lost);
+        for (const name of lost) row.lost.add(name);
+      }
       row.lostExports = mine.exports.filter((name) => !row.theirs.exports.includes(name));
     }
   }
@@ -224,7 +231,7 @@ function runDoctor(options) {
           ...use,
           props: (row.lostExports || []).includes(use.component)
             ? use.props
-            : brokenProps(use.props, row.lost || new Set()),
+            : brokenProps(use.props, row.lostBy?.get(use.component) || row.lost || new Set()),
           lostExport: (row.lostExports || []).includes(use.component),
         }))
         .filter((use) => use.lostExport || use.props.length > 0);

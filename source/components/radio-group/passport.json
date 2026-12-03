@@ -10,7 +10,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/agent.ts",
       "core/group.ts",
@@ -402,6 +402,109 @@
       "note": "`card` renders each option as a selectable surface; the semantics are identical."
     }
   ],
+  "members": {
+    "Radio": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoComplete",
+        "autoFocus",
+        "checked",
+        "children",
+        "className",
+        "classNames",
+        "defaultChecked",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "form",
+        "hidden",
+        "id",
+        "inputMode",
+        "label",
+        "max",
+        "maxLength",
+        "min",
+        "minLength",
+        "name",
+        "onChange",
+        "onCheckedChange",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "role",
+        "size",
+        "step",
+        "style",
+        "tabIndex",
+        "title",
+        "value"
+      ],
+      "required": [
+        "value"
+      ],
+      "types": {
+        "defaultValue": {
+          "type": "other",
+          "typeText": "string | number | readonly string[] | undefined",
+          "description": null
+        },
+        "name": {
+          "description": null
+        }
+      }
+    },
+    "RadioGroup": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "clearable",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "id",
+        "label",
+        "localeText",
+        "name",
+        "onValueChange",
+        "options",
+        "orientation",
+        "required",
+        "size",
+        "style",
+        "value",
+        "variant"
+      ],
+      "required": [],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<RadioGroupSlot, string>> | undefined"
+        },
+        "description": {
+          "description": "A hint under the legend, explaining the question rather than one choice."
+        },
+        "error": {
+          "description": "The validation message for the question — \"choose a plan\". Setting it\nmarks every radio in the group invalid and announces the message, so no\nextra `aria-invalid` is needed."
+        },
+        "label": {
+          "description": "The question the choices answer, shown as the group's legend."
+        },
+        "size": {
+          "description": "Default `md`. Each radio inherits it unless it sets its own."
+        },
+        "value": {
+          "typeText": "string | null | undefined",
+          "description": "The chosen value (controlled). `null` for nothing chosen."
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "InputHTMLAttributes<HTMLInputElement>",

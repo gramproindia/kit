@@ -138,6 +138,17 @@ npx @grampro/kit skill --for none          # only .gbs/
 
 Dropping a target on a later run removes the files it wrote, and empty folders with them. A `.claude` folder that also holds your own settings is left in place.
 
+### Which files it attaches to
+
+By default the skill attaches to `.tsx` and `.jsx` files under any `src/`, `app/`, `components/` or `pages/` folder, at any depth, so monorepo layouts such as `apps/web/src` and `packages/ui/src` are covered. The React Native skill uses `screens/` in place of `pages/`.
+
+These files are managed by the installer, so set your own globs with `--paths` rather than editing them. The CLI remembers them, and later updates keep them:
+
+```bash
+npx @grampro/kit skill --paths "apps/web/**/*.tsx, packages/ui/**/*.tsx"
+npx @grampro/kit skill --paths default     # back to the skill's own
+```
+
 <Notice message="Antigravity sets a rule's glob on the rule itself rather than in the file, so the generated rule states the globs in its first lines for whoever configures it. Claude Code and the GBS agent both pick their globs up from the file." />
 
 The `description` is the only part always in an agent's context, and for Claude Code it is the main thing that decides whether the skill loads at all. If an agent is not picking the skill up on UI work, that line is what to look at first.

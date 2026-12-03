@@ -14,7 +14,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "agent/coerce.ts",
       "agent/contract.ts",
@@ -495,6 +495,71 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "AskGrid": {
+      "props": [
+        "agent",
+        "aria-label",
+        "className",
+        "placeholder",
+        "suggestions"
+      ],
+      "required": [
+        "agent"
+      ]
+    },
+    "DataGrid": {
+      "props": [
+        "agentPolicy",
+        "ai",
+        "aria-label",
+        "autoHeight",
+        "className",
+        "classNames",
+        "columns",
+        "data",
+        "emptyState",
+        "enableColumnHiding",
+        "enableColumnPinning",
+        "enableColumnReordering",
+        "enableColumnResizing",
+        "enableFiltering",
+        "enableMultiSort",
+        "enablePagination",
+        "enableRowSelection",
+        "enableSorting",
+        "exportFileName",
+        "getRowClassName",
+        "getRowId",
+        "headerHeight",
+        "height",
+        "initialState",
+        "loading",
+        "locale",
+        "localeText",
+        "mode",
+        "onCellEdit",
+        "onQueryChange",
+        "onRowClick",
+        "onRowDoubleClick",
+        "onStateChange",
+        "pageSizeOptions",
+        "ref",
+        "rowCount",
+        "rowHeight",
+        "searchDebounceMs",
+        "selectionMode",
+        "semantics",
+        "state",
+        "style",
+        "toolbar"
+      ],
+      "required": [
+        "columns",
+        "data"
+      ]
+    }
+  },
   "events": [
     {
       "name": "onCellEdit",

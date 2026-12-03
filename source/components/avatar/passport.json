@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/identity.ts",
       "core/index.ts",
@@ -230,6 +230,68 @@
       "origin": "inherited"
     }
   ],
+  "members": {
+    "Avatar": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "classNames",
+        "decorative",
+        "hidden",
+        "id",
+        "initials",
+        "localeText",
+        "name",
+        "ref",
+        "role",
+        "shape",
+        "size",
+        "src",
+        "status",
+        "style",
+        "tabIndex",
+        "title"
+      ],
+      "required": []
+    },
+    "AvatarGroup": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "label",
+        "localeText",
+        "max",
+        "ref",
+        "shape",
+        "size",
+        "style"
+      ],
+      "required": [
+        "children"
+      ],
+      "types": {
+        "children": {
+          "description": null
+        },
+        "classNames": {
+          "typeText": "Partial<Record<AvatarGroupSlot, string>> | undefined"
+        },
+        "ref": {
+          "typeText": "Ref<HTMLDivElement> | undefined"
+        },
+        "shape": {
+          "description": null
+        },
+        "size": {
+          "description": "Applied to the group; each Avatar keeps its own if it sets one."
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "HTMLAttributes<HTMLSpanElement>",

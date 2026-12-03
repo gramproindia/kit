@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/lines.ts",
@@ -189,6 +189,45 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Empty": {
+      "props": [
+        "actions",
+        "className",
+        "classNames",
+        "description",
+        "icon",
+        "size",
+        "style",
+        "title"
+      ],
+      "required": [
+        "title"
+      ],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<EmptySlot, string>> | undefined"
+        }
+      }
+    },
+    "Skeleton": {
+      "props": [
+        "animation",
+        "className",
+        "classNames",
+        "height",
+        "label",
+        "lastLineWidth",
+        "lines",
+        "radius",
+        "ref",
+        "style",
+        "variant",
+        "width"
+      ],
+      "required": []
+    }
+  },
   "events": [],
   "slots": [
     "root",

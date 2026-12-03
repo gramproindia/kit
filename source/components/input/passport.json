@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/agent.ts",
       "core/count.ts",
@@ -440,6 +440,128 @@
       "origin": "derived"
     }
   ],
+  "members": {
+    "Input": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoComplete",
+        "autoFocus",
+        "checked",
+        "className",
+        "classNames",
+        "clearable",
+        "defaultChecked",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "form",
+        "hidden",
+        "id",
+        "inputMode",
+        "label",
+        "leading",
+        "localeText",
+        "max",
+        "maxLength",
+        "min",
+        "minLength",
+        "name",
+        "onValueChange",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "revealPassword",
+        "role",
+        "showCount",
+        "size",
+        "step",
+        "style",
+        "tabIndex",
+        "title",
+        "trailing",
+        "type",
+        "value"
+      ],
+      "required": [],
+      "types": {
+        "type": {
+          "default": "text"
+        }
+      }
+    },
+    "OtpInput": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoComplete",
+        "autoFocus",
+        "checked",
+        "className",
+        "classNames",
+        "defaultChecked",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "form",
+        "groups",
+        "hidden",
+        "id",
+        "label",
+        "length",
+        "localeText",
+        "mask",
+        "max",
+        "min",
+        "mode",
+        "name",
+        "onComplete",
+        "onValueChange",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "role",
+        "size",
+        "step",
+        "style",
+        "tabIndex",
+        "title",
+        "uppercase",
+        "value"
+      ],
+      "required": [],
+      "types": {
+        "autoComplete": {
+          "default": "one-time-code"
+        },
+        "classNames": {
+          "typeText": "Partial<Record<OtpSlot, string>> | undefined"
+        },
+        "description": {
+          "description": null
+        },
+        "error": {
+          "description": null
+        },
+        "label": {
+          "description": null
+        },
+        "onValueChange": {
+          "description": null
+        },
+        "size": {
+          "description": null
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "InputHTMLAttributes<HTMLInputElement>",

@@ -26,6 +26,13 @@ describe("jsxOpenings", () => {
     expect(attrs("<Select {...rest} value={v} />")).toEqual(["value"]);
   });
 
+  it("says whether a tag spreads props in", () => {
+    expect(jsxOpenings("<Stat {...rest} />")[0].spread).toBe(true);
+    expect(jsxOpenings("<Stat { ...rest} label=\"x\" />")[0].spread).toBe(true);
+    expect(jsxOpenings("<Stat label={{ ...style }} />")[0].spread).toBe(false);
+    expect(jsxOpenings("<Stat label=\"{...}\" />")[0].spread).toBe(false);
+  });
+
   it("finds the tag's own end past an arrow function", () => {
     expect(attrs("<Alert onDismiss={() => { if (a > b) close(); }} title=\"Hi\" />")).toEqual(["onDismiss", "title"]);
   });

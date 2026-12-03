@@ -66,6 +66,36 @@
       }
     },
 
+    "members": {
+      "type": "object",
+      "description": "Present when the folder exports more than one component (Card, CardHeader, Stat). `props` above is the union over all of them; this says which component takes which prop, and which it requires. Keyed by component name; each list names entries of `props`. A component without its own <Name>Props interface is not listed.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["props", "required"],
+        "additionalProperties": false,
+        "properties": {
+          "props": { "type": "array", "items": { "type": "string" } },
+          "required": { "type": "array", "items": { "type": "string" } },
+          "types": {
+            "type": "object",
+            "description": "Props this component types differently from the entry in `props` (which took the first declaration in the folder). Only the differing fields; null means the field does not apply to this component.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": { "type": "string" },
+                "typeText": { "type": ["string", "null"] },
+                "signature": { "type": ["string", "null"] },
+                "values": { "type": ["array", "null"], "items": { "type": "string" } },
+                "default": { "description": "This component's own destructuring default." },
+                "description": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+
     "inherits": {
       "type": "array",
       "description": "External (library) base types. Deliberately NOT flattened: resolving ButtonHTMLAttributes yields hundreds of DOM props and buries the real API. A policy allowlist surfaces the useful ones inline with origin=inherited.",

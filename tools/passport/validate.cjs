@@ -62,6 +62,25 @@ function validateStructure(passport, component) {
     }
   }
 
+  if (passport.members !== undefined) {
+    need(isObject(passport.members), "bad-members", "members must be an object");
+    const names = new Set((Array.isArray(passport.props) ? passport.props : []).map((p) => p?.name));
+    for (const [member, entry] of Object.entries(isObject(passport.members) ? passport.members : {})) {
+      if (!isObject(entry) || !Array.isArray(entry.props) || !Array.isArray(entry.required)) {
+        out.push(issue("error", "bad-member", component, `members.${member} needs props and required arrays`));
+        continue;
+      }
+      if (entry.types !== undefined && !isObject(entry.types)) {
+        out.push(issue("error", "bad-member", component, `members.${member}.types must be an object`));
+      }
+      for (const name of [...entry.props, ...entry.required, ...Object.keys(isObject(entry.types) ? entry.types : {})]) {
+        if (!names.has(name)) {
+          out.push(issue("error", "bad-member-prop", component, `members.${member} names "${name}", which is not in props`));
+        }
+      }
+    }
+  }
+
   if (passport.inherits !== undefined) {
     need(Array.isArray(passport.inherits), "bad-inherits", "inherits must be an array");
     for (const edge of passport.inherits ?? []) {
@@ -133,7 +152,7 @@ function validateReferences(effective, { manual = {}, local = {}, component, api
     checkPropRefs(Object.keys(overlay.propNotes ?? {}), "propNotes", origin);
 
     // Manual must not try to redefine source-owned facts.
-    for (const key of ["source", "inherits", "slots", "states", "events", "passportVersion"]) {
+    for (const key of ["source", "members", "inherits", "slots", "states", "events", "passportVersion"]) {
       if (overlay[key] !== undefined) {
         out.push(issue("error", "overrides-source-owned", component,
           `${origin} metadata sets "${key}", which is always regenerated from source`,

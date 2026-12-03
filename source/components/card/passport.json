@@ -12,7 +12,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/trend.ts",
@@ -261,6 +261,64 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Card": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "classNames",
+        "hidden",
+        "href",
+        "id",
+        "interactive",
+        "padding",
+        "ref",
+        "rel",
+        "role",
+        "style",
+        "tabIndex",
+        "target",
+        "variant"
+      ],
+      "required": []
+    },
+    "CardHeader": {
+      "props": [
+        "actions",
+        "children",
+        "className",
+        "classNames",
+        "description",
+        "title"
+      ],
+      "required": []
+    },
+    "Stat": {
+      "props": [
+        "className",
+        "classNames",
+        "help",
+        "icon",
+        "label",
+        "loading",
+        "style",
+        "trend",
+        "value"
+      ],
+      "required": [
+        "label",
+        "value"
+      ],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<StatSlot, string>> | undefined"
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "HTMLAttributes<HTMLElement>",

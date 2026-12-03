@@ -11,7 +11,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/agent.ts",
       "core/calendar.ts",
@@ -387,6 +387,167 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "DatePicker": {
+      "props": [
+        "allowInput",
+        "className",
+        "classNames",
+        "clearable",
+        "closeOnSelect",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "fixedWeeks",
+        "format",
+        "id",
+        "isDateDisabled",
+        "label",
+        "locale",
+        "localeText",
+        "max",
+        "min",
+        "name",
+        "numberOfMonths",
+        "onChange",
+        "onOpenChange",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "showToday",
+        "showWeekNumbers",
+        "size",
+        "style",
+        "value",
+        "weekStartsOn"
+      ],
+      "required": []
+    },
+    "DateRangePicker": {
+      "props": [
+        "allowInput",
+        "className",
+        "classNames",
+        "clearable",
+        "closeOnSelect",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "fixedWeeks",
+        "format",
+        "id",
+        "isDateDisabled",
+        "label",
+        "locale",
+        "localeText",
+        "max",
+        "min",
+        "name",
+        "numberOfMonths",
+        "onChange",
+        "onOpenChange",
+        "placeholder",
+        "presets",
+        "readOnly",
+        "ref",
+        "required",
+        "showToday",
+        "showWeekNumbers",
+        "size",
+        "style",
+        "value",
+        "weekStartsOn"
+      ],
+      "required": [],
+      "types": {
+        "closeOnSelect": {
+          "description": "Close the calendar once both ends are chosen. Default true."
+        },
+        "defaultValue": {
+          "typeText": "DateRangeInput | null | undefined"
+        },
+        "numberOfMonths": {
+          "default": 2
+        },
+        "onChange": {
+          "signature": "((range: DateRange, complete: boolean) => void) | undefined",
+          "description": "`complete` is false on the first of the two clicks."
+        },
+        "ref": {
+          "typeText": "Ref<DatePickerHandle<DateRange>> | undefined"
+        },
+        "showToday": {
+          "default": false
+        },
+        "value": {
+          "typeText": "DateRangeInput | null | undefined"
+        }
+      }
+    },
+    "DateTimePicker": {
+      "props": [
+        "allowInput",
+        "className",
+        "classNames",
+        "clearable",
+        "closeOnSelect",
+        "defaultTime",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "fixedWeeks",
+        "format",
+        "hourCycle",
+        "id",
+        "isDateDisabled",
+        "label",
+        "locale",
+        "localeText",
+        "max",
+        "min",
+        "minuteStep",
+        "name",
+        "numberOfMonths",
+        "onChange",
+        "onOpenChange",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "showNow",
+        "showSeconds",
+        "showToday",
+        "showWeekNumbers",
+        "size",
+        "style",
+        "value",
+        "weekStartsOn"
+      ],
+      "required": [],
+      "types": {
+        "closeOnSelect": {
+          "default": false,
+          "description": "Close after a day is picked. Default false: the time usually comes next."
+        },
+        "max": {
+          "description": "Latest selectable moment, applied the same way as `min`."
+        },
+        "min": {
+          "description": "Earliest selectable moment. Earlier days cannot be picked, and on the\nday itself an earlier time is moved up to it."
+        },
+        "name": {
+          "description": "Posts the value as `yyyy-mm-ddTHH:mm` — the shape a native datetime-local input posts."
+        },
+        "onChange": {
+          "description": "The chosen moment as a `Date` in local time, or `null` once cleared.\nAccepts an ISO `yyyy-mm-ddTHH:mm` string, a `Date` or a timestamp in\n`value`, but always hands back a `Date`."
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "DatePickerSharedProps",

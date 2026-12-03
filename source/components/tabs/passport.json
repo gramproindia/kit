@@ -12,7 +12,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/navigation.ts",
@@ -244,6 +244,106 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Tab": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoFocus",
+        "badge",
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "form",
+        "hidden",
+        "icon",
+        "id",
+        "name",
+        "role",
+        "style",
+        "tabIndex",
+        "title",
+        "value"
+      ],
+      "required": [
+        "value"
+      ],
+      "types": {
+        "defaultValue": {
+          "type": "other",
+          "typeText": "string | number | readonly string[] | undefined",
+          "description": null
+        },
+        "disabled": {
+          "default": false
+        }
+      }
+    },
+    "TabPanel": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoFocus",
+        "children",
+        "className",
+        "defaultValue",
+        "hidden",
+        "id",
+        "keepMounted",
+        "role",
+        "style",
+        "tabIndex",
+        "title",
+        "value"
+      ],
+      "required": [
+        "value"
+      ],
+      "types": {
+        "defaultValue": {
+          "type": "other",
+          "typeText": "string | number | readonly string[] | undefined",
+          "description": null
+        }
+      }
+    },
+    "Tabs": {
+      "props": [
+        "activation",
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoFocus",
+        "children",
+        "className",
+        "defaultValue",
+        "hidden",
+        "id",
+        "keepMounted",
+        "onValueChange",
+        "orientation",
+        "role",
+        "size",
+        "style",
+        "tabIndex",
+        "title",
+        "value",
+        "variant"
+      ],
+      "required": [],
+      "types": {
+        "keepMounted": {
+          "description": "Keep hidden panels mounted, preserving their state (form input, scroll) at\nlower rendering priority through React's `<Activity>`. Default false."
+        },
+        "value": {
+          "typeText": "string | undefined"
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "ButtonHTMLAttributes<HTMLButtonElement>",

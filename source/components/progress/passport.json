@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/locale.ts",
@@ -208,6 +208,80 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "CircularProgress": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "label",
+        "localeText",
+        "max",
+        "ref",
+        "showValue",
+        "size",
+        "style",
+        "thickness",
+        "value",
+        "variant"
+      ],
+      "required": [],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<CircularProgressSlot, string>> | undefined"
+        },
+        "label": {
+          "type": "string",
+          "typeText": "string | undefined",
+          "description": "Names the ring for assistive technology."
+        },
+        "max": {
+          "description": null
+        },
+        "showValue": {
+          "description": "Print the percentage in the middle, or your own node."
+        },
+        "size": {
+          "type": "number",
+          "typeText": "number | undefined",
+          "values": null,
+          "default": 44,
+          "description": "Diameter in pixels. Default 44."
+        },
+        "value": {
+          "description": null
+        },
+        "variant": {
+          "description": null
+        }
+      }
+    },
+    "Progress": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "classNames",
+        "hidden",
+        "id",
+        "label",
+        "localeText",
+        "max",
+        "ref",
+        "showValue",
+        "size",
+        "style",
+        "tabIndex",
+        "title",
+        "value",
+        "valueText",
+        "variant"
+      ],
+      "required": []
+    }
+  },
   "inherits": [
     {
       "from": "HTMLAttributes<HTMLDivElement>",

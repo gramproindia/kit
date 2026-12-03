@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/api.ts",
       "core/dialog.ts",
@@ -270,6 +270,50 @@
       "note": "Prompt only. Returning a string keeps the dialog open and shows it as the error."
     }
   ],
+  "members": {
+    "Dialog": {
+      "props": [
+        "cancelLabel",
+        "className",
+        "classNames",
+        "confirmLabel",
+        "defaultValue",
+        "description",
+        "dismissible",
+        "icon",
+        "id",
+        "inputLabel",
+        "inputType",
+        "intent",
+        "kind",
+        "localeText",
+        "onClose",
+        "onConfirm",
+        "onExited",
+        "open",
+        "placeholder",
+        "required",
+        "size",
+        "style",
+        "title",
+        "validate"
+      ],
+      "required": [
+        "open",
+        "title"
+      ]
+    },
+    "DialogHost": {
+      "props": [
+        "className",
+        "classNames",
+        "localeText",
+        "store",
+        "style"
+      ],
+      "required": []
+    }
+  },
   "inherits": [
     {
       "from": "PromptOptions",

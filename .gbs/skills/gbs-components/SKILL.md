@@ -1,7 +1,7 @@
 ---
 name: gbs-components
 description: Builds UI with the GramproKit component library (@grampro/kit). Use when adding or changing UI in apps that have a component-lib/ folder.
-autoAttach: ["src/**/*.tsx", "src/**/*.jsx", "app/**/*.tsx", "components/**/*.tsx"]
+autoAttach: ["**/src/**/*.tsx", "**/src/**/*.jsx", "**/app/**/*.tsx", "**/components/**/*.tsx", "**/pages/**/*.tsx"]
 ---
 
 # GBS components (2.x)

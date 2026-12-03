@@ -10,7 +10,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/agent.ts",
       "core/group.ts",
@@ -387,6 +387,106 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Checkbox": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "autoComplete",
+        "autoFocus",
+        "checked",
+        "children",
+        "className",
+        "classNames",
+        "defaultChecked",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "form",
+        "hidden",
+        "id",
+        "inputMode",
+        "label",
+        "max",
+        "maxLength",
+        "min",
+        "minLength",
+        "name",
+        "onChange",
+        "onCheckedChange",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "ref",
+        "required",
+        "role",
+        "size",
+        "step",
+        "style",
+        "tabIndex",
+        "title",
+        "value"
+      ],
+      "required": [],
+      "types": {
+        "defaultValue": {
+          "typeText": "string | number | readonly string[] | undefined",
+          "description": null
+        },
+        "name": {
+          "description": null
+        }
+      }
+    },
+    "CheckboxGroup": {
+      "props": [
+        "children",
+        "className",
+        "classNames",
+        "defaultValue",
+        "description",
+        "disabled",
+        "error",
+        "id",
+        "label",
+        "localeText",
+        "name",
+        "onValueChange",
+        "options",
+        "orientation",
+        "required",
+        "selectAll",
+        "size",
+        "style",
+        "value"
+      ],
+      "required": [],
+      "types": {
+        "classNames": {
+          "typeText": "Partial<Record<CheckboxGroupSlot, string>> | undefined"
+        },
+        "description": {
+          "description": null
+        },
+        "error": {
+          "description": null
+        },
+        "label": {
+          "description": "The group's name, shown as its legend."
+        },
+        "size": {
+          "description": null
+        },
+        "value": {
+          "type": "other",
+          "typeText": "string[] | undefined",
+          "description": "Checked values (controlled)."
+        }
+      }
+    }
+  },
   "inherits": [
     {
       "from": "InputHTMLAttributes<HTMLInputElement>",

@@ -82,7 +82,7 @@ if (!INDEX) {
   process.exit(1);
 }
 if (!fs.existsSync(SOURCE)) {
-  console.error(`No source/components at ${BETA}.`);
+  console.error(`No source/components at ${SOURCE}.`);
   process.exit(1);
 }
 

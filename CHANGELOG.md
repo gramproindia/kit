@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.9.5
+
+Fixes to the MCP server and the agent skill, from a user report. Components
+are unchanged.
+
+### Fixed
+
+- **`validate_usage` no longer crashes with "rawAttrs is not defined".** Any
+  component with a required prop reached a check that referred to a variable
+  removed in an earlier refactor, so checking Card, DataGrid, Tabs, Skeleton,
+  RadioGroup, Accordion or Dialog code failed outright. A spread (`{...rest}`)
+  still counts as possibly supplying a required prop, and `children` written
+  between the tags counts as present.
+- **Each component is checked against its own props.** A folder that exports
+  several components (Card, CardHeader and Stat; Badge and Tag; Progress and
+  CircularProgress; …) has one passport, and its prop list was the union of
+  all of them, with "required" and the type taken from whichever was declared
+  first. So `get_component Card` listed CardHeader's `title` and required
+  Stat's `label` and `value`, DataGrid required AskGrid's `agent`, and
+  CircularProgress's `size` showed Progress's `sm | md | lg` instead of a
+  number. `get_component` now answers for the component you name (Stat, not
+  Card, for `get_component Stat`), says which other components share the
+  folder, and uses each one's own types, defaults, descriptions and handler
+  signatures. `validate_usage` uses the same lists.
+- **The skill attaches in monorepos.** Its globs only matched `src/`, `app/`
+  and `components/` at the project root, so code under `apps/*/src` or
+  `packages/*/src` never loaded it. They now match at any depth, and `pages/`
+  is included (`screens/` for React Native).
+
+### Added
+
+- **`skill --paths`** sets which files the skill attaches to, for layouts the
+  defaults miss, without editing the installer-managed files:
+  `npx @grampro/kit skill --paths "apps/web/**/*.tsx, packages/ui/**/*.tsx"`.
+  Later updates keep them; `--paths default` resets.
+- **Passports record `members`:** for a folder with several components, which
+  component takes which prop, which it requires, and where its types differ.
+  The schema documents it, and it is regenerated from source like `props`.
+  `doctor` uses it to find a prop an update removes from one component but
+  not from another in the same folder.
+
 ## 2.9.4
 
 ### Changed

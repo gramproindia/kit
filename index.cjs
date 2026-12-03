@@ -201,7 +201,7 @@ const SKILLS = {
     blockEnd: BLOCK_END,
     heading: "GramproKit components",
     filesLabel: "React UI files",
-    defaultGlobs: "src/**/*.tsx",
+    defaultGlobs: "**/src/**/*.tsx",
     pointer: [
       "This project uses GramproKit components (@grampro/kit). They are copied",
       "into the project with their styles, so you own them. Before adding or",
@@ -220,7 +220,7 @@ const SKILLS = {
     blockEnd: "<!-- @grampro/kit-native:end -->",
     heading: "GramproKit for React Native (beta)",
     filesLabel: "React Native UI files",
-    defaultGlobs: "app/**/*.tsx, src/**/*.tsx",
+    defaultGlobs: "**/app/**/*.tsx, **/src/**/*.tsx",
     pointer: [
       "This project uses GramproKit's React Native edition (@grampro/kit, beta: it",
       "may change between prereleases). Components are copied into the project, so",
@@ -723,7 +723,7 @@ const frontMatterField = (frontMatter, key) => {
  * bundled beside SKILL.md. Only the front matter changes — it spells the glob
  * list `paths` where the GBS agent spells it `autoAttach`.
  */
-const writeClaudeSkill = async (root, skill = SKILLS.web) => {
+const writeClaudeSkill = async (root, skill = SKILLS.web, paths = null) => {
   const base = rel(".claude", "skills", skill.name);
   const srcDir = skillSrcDir(skill);
   const written = [];
@@ -734,7 +734,7 @@ const writeClaudeSkill = async (root, skill = SKILLS.web) => {
 
     if (file === "SKILL.md") {
       const { frontMatter, body } = parseSkillDoc(from);
-      const globs = frontMatterField(frontMatter, "autoAttach");
+      const globs = paths ? JSON.stringify(paths) : frontMatterField(frontMatter, "autoAttach");
       const lines = [
         "---",
         "name: " + (frontMatterField(frontMatter, "name") || skill.name),
@@ -761,7 +761,7 @@ const writeClaudeSkill = async (root, skill = SKILLS.web) => {
  * glob activation is set on the rule in the IDE rather than in the file, so the
  * globs are stated in the text for whoever configures it.
  */
-const writeAntigravityRule = async (root, skill = SKILLS.web) => {
+const writeAntigravityRule = async (root, skill = SKILLS.web, paths = null) => {
   const { frontMatter, body } = parseSkillDoc(
     path.join(skillSrcDir(skill), "SKILL.md"),
   );
@@ -769,7 +769,7 @@ const writeAntigravityRule = async (root, skill = SKILLS.web) => {
 
   const preamble = [
     "> Applies to " + skill.filesLabel + ": " +
-      (frontMatterField(frontMatter, "autoAttach") || skill.defaultGlobs) +
+      (paths ? paths.join(", ") : frontMatterField(frontMatter, "autoAttach") || skill.defaultGlobs) +
       ".",
     "> Set that as this rule's glob if you want it attached automatically.",
     "> Deeper reference files live in " +
@@ -836,7 +836,7 @@ const writeAgentsPointer = async (root, skill = SKILLS.web) => {
  */
 const installSkill = async (
   destRoot,
-  { force = false, targets = SKILL_TARGETS, platforms = ["web"] } = {},
+  { force = false, targets = SKILL_TARGETS, platforms = ["web"], paths } = {},
 ) => {
   const skills = platforms.map((platform) => SKILLS[platform]).filter(Boolean);
 
@@ -868,6 +868,19 @@ const installSkill = async (
     process.exit(1);
   }
 
+  /*
+   * Which files the skill attaches to. The defaults match any depth, so
+   * apps/web/src and packages/ui/src are covered; a project that wants its
+   * own sets them with --paths, and later updates keep them. `[]` (from
+   * --paths default) goes back to the skill's own.
+   */
+  const savedPaths = (manifest && manifest.paths) || {};
+  const pathsFor = (skill) => {
+    if (paths !== undefined) return paths.length ? paths : null;
+    const saved = savedPaths[skill.name];
+    return Array.isArray(saved) && saved.length ? saved : null;
+  };
+
   const written = [];
   const agents = [];
   for (const skill of skills) {
@@ -883,10 +896,10 @@ const installSkill = async (
 
     // One adapter per agent that looks somewhere else.
     if (targets.includes("claude")) {
-      written.push(...(await writeClaudeSkill(destRoot, skill)));
+      written.push(...(await writeClaudeSkill(destRoot, skill, pathsFor(skill))));
     }
     if (targets.includes("antigravity")) {
-      written.push(...(await writeAntigravityRule(destRoot, skill)));
+      written.push(...(await writeAntigravityRule(destRoot, skill, pathsFor(skill))));
     }
     if (targets.includes("codex")) {
       agents.push({ skill, result: await writeAgentsPointer(destRoot, skill) });
@@ -929,6 +942,13 @@ const installSkill = async (
       installedAt: new Date().toISOString(),
       targets,
       skills: [...keptSkills, ...skills.map((skill) => skill.name)],
+      ...(() => {
+        const kept = Object.fromEntries(
+          Object.entries(savedPaths).filter(([name]) => !skills.some((skill) => skill.name === name)),
+        );
+        for (const skill of skills) if (pathsFor(skill)) kept[skill.name] = pathsFor(skill);
+        return Object.keys(kept).length ? { paths: kept } : {};
+      })(),
       // Hashed after writing, because the adapters are generated rather than copied.
       files: Object.fromEntries([
         ...kept,
@@ -950,6 +970,12 @@ const installSkill = async (
     );
     if (targets.includes("claude")) {
       console.log(`  .claude/skills/${skill.name}/ for Claude Code`);
+      const attached = pathsFor(skill);
+      console.log(
+        attached
+          ? `    attaches to ${attached.join(", ")} (--paths default to reset)`
+          : `    attaches to src/, app/, components/ and ${skill.platform === "native" ? "screens/" : "pages/"} at any depth (--paths to change)`,
+      );
     }
     if (targets.includes("antigravity")) {
       console.log(`  .agents/rules/${skill.name}.md for Antigravity`);
@@ -963,6 +989,20 @@ const installSkill = async (
 };
 
 /** `--for claude,codex` picks the adapters; `none` writes only `.gbs/`. */
+/**
+ * `--paths "apps/web/**\/*.tsx, packages/ui/**\/*.tsx"` as a list. Undefined
+ * when not given (keep what was saved), `[]` for "default" (forget it).
+ */
+const parseSkillPaths = (value) => {
+  if (value === undefined || value === null || value === true) return undefined;
+  const list = String(value)
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (list.length === 1 && list[0].toLowerCase() === "default") return [];
+  return list.length ? list : undefined;
+};
+
 const parseSkillTargets = (value) => {
   if (value === undefined || value === null || value === "") {
     return SKILL_TARGETS;
@@ -1561,6 +1601,11 @@ const main = async () => {
         "With skill or mcp install: which agents (claude, codex, antigravity, cursor, all)",
       type: "string",
     })
+    .option("paths", {
+      describe:
+        'With skill: the files the skill attaches to, comma separated, e.g. "apps/web/**/*.tsx". Kept on update; "default" resets',
+      type: "string",
+    })
     .option("passport", {
       describe: "Deprecated. Use: passport",
       type: "boolean",
@@ -1825,6 +1870,7 @@ const main = async () => {
       force: argv.force,
       targets: parseSkillTargets(argv.for),
       platforms: skillPlatforms,
+      paths: parseSkillPaths(argv.paths),
     });
 
     // `-a --skill` leaves `add` empty, and `-a skill` names no component.

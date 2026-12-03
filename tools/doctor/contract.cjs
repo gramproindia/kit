@@ -38,6 +38,16 @@ function compactContract(passport) {
     version: passport.source?.libraryVersion || null,
     exports: [...(passport.identity?.exports || [])].map(String).sort(),
     props,
+    // Which component takes which prop, where the folder has several.
+    ...(passport.members && typeof passport.members === "object"
+      ? {
+          members: Object.fromEntries(
+            Object.entries(passport.members)
+              .filter(([, entry]) => entry && Array.isArray(entry.props))
+              .map(([name, entry]) => [name, [...entry.props].map(String).sort()]),
+          ),
+        }
+      : {}),
     events,
     operations: Object.keys(passport.operations || {}).sort(),
   };
@@ -249,4 +259,20 @@ function reconcile(kind, name, ownChanges, upstreamChanges, { base, mine, theirs
  */
 const acceptedNames = (contract) => new Set([...Object.keys(contract.props), ...Object.keys(contract.events)]);
 
-module.exports = { compactContract, diffContracts, threeWay, acceptedNames };
+/**
+ * The same, for one component of a folder that exports several. Falls back to
+ * the whole folder when either side does not say (a baseline saved before
+ * passports had `members`, or a component without its own props interface).
+ */
+function lostFor(mine, theirs, component) {
+  const before = mine?.members?.[component];
+  const after = theirs?.members?.[component];
+  if (!before || !after) {
+    const keep = acceptedNames(theirs);
+    return new Set([...acceptedNames(mine)].filter((name) => !keep.has(name)));
+  }
+  const keep = new Set(after);
+  return new Set(before.filter((name) => !keep.has(name)));
+}
+
+module.exports = { compactContract, diffContracts, threeWay, acceptedNames, lostFor };

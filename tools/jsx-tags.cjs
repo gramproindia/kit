@@ -68,10 +68,37 @@ function attributeNames(raw) {
   return names;
 }
 
+/** Whether a tag's attribute text spreads props at its top level: `{...rest}`. */
+function hasSpread(raw) {
+  let depth = 0;
+  let quote = null;
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+    } else if (ch === "{") {
+      if (depth === 0) {
+        let j = i + 1;
+        while (j < raw.length && /\s/.test(raw[j])) j += 1;
+        if (raw.startsWith("...", j)) return true;
+      }
+      depth += 1;
+    } else if (ch === "}") {
+      depth = Math.max(0, depth - 1);
+    }
+  }
+  return false;
+}
+
 /**
  * Every capitalised opening tag in `source`.
  *
- * @returns {{ name: string, index: number, line: number, attrs: string[] }[]}
+ * `spread` is true when the tag spreads props in (`{...rest}`), which can
+ * supply any prop, so a missing required one cannot be reported.
+ *
+ * @returns {{ name: string, index: number, line: number, attrs: string[], spread: boolean }[]}
  */
 function jsxOpenings(source) {
   const text = String(source || "");
@@ -112,9 +139,9 @@ function jsxOpenings(source) {
 
     let raw = text.slice(match.index + match[0].length, end).trimEnd();
     if (raw.endsWith("/")) raw = raw.slice(0, -1); // self-closing
-    found.push({ name: match[1], index: match.index, line, attrs: attributeNames(raw) });
+    found.push({ name: match[1], index: match.index, line, attrs: attributeNames(raw), spread: hasSpread(raw) });
   }
   return found;
 }
 
-module.exports = { jsxOpenings, attributeNames };
+module.exports = { jsxOpenings, attributeNames, hasSpread };

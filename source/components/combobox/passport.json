@@ -9,7 +9,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/agent.ts",
       "core/filter.ts",
@@ -385,6 +385,113 @@
       "note": "Worth turning on past a few hundred options; it changes nothing a user can observe."
     }
   ],
+  "members": {
+    "MultiSelect": {
+      "props": [
+        "allowCreate",
+        "aria-label",
+        "className",
+        "classNames",
+        "clearable",
+        "closeOnSelect",
+        "defaultValue",
+        "description",
+        "disabled",
+        "emptyMessage",
+        "error",
+        "filterFn",
+        "hasMore",
+        "id",
+        "label",
+        "loading",
+        "localeText",
+        "max",
+        "maxHeight",
+        "maxVisibleTags",
+        "mode",
+        "name",
+        "onChange",
+        "onCreate",
+        "onLoadMore",
+        "onOpenChange",
+        "onSearchChange",
+        "options",
+        "placeholder",
+        "ref",
+        "renderOption",
+        "required",
+        "searchDebounce",
+        "searchable",
+        "showSelectAll",
+        "size",
+        "style",
+        "value",
+        "virtualize"
+      ],
+      "required": [
+        "options"
+      ],
+      "types": {
+        "closeOnSelect": {
+          "default": false,
+          "description": "Close the list after each choice. Default false."
+        },
+        "defaultValue": {
+          "typeText": "V[] | undefined"
+        },
+        "onChange": {
+          "signature": "((values: NoInfer<V>[], options: ComboboxOption<NoInfer<V>>[]) => void) | undefined",
+          "description": null
+        },
+        "value": {
+          "typeText": "V[] | undefined"
+        }
+      }
+    },
+    "Select": {
+      "props": [
+        "allowCreate",
+        "aria-label",
+        "className",
+        "classNames",
+        "clearable",
+        "closeOnSelect",
+        "defaultValue",
+        "description",
+        "disabled",
+        "emptyMessage",
+        "error",
+        "filterFn",
+        "hasMore",
+        "id",
+        "label",
+        "loading",
+        "localeText",
+        "maxHeight",
+        "mode",
+        "name",
+        "onChange",
+        "onCreate",
+        "onLoadMore",
+        "onOpenChange",
+        "onSearchChange",
+        "options",
+        "placeholder",
+        "ref",
+        "renderOption",
+        "required",
+        "searchDebounce",
+        "searchable",
+        "size",
+        "style",
+        "value",
+        "virtualize"
+      ],
+      "required": [
+        "options"
+      ]
+    }
+  },
   "events": [
     {
       "name": "onChange",

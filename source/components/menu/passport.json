@@ -16,7 +16,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.4",
+    "libraryVersion": "2.9.5",
     "files": [
       "core/index.ts",
       "core/locale.ts",
@@ -264,6 +264,165 @@
       "descriptionOrigin": "jsdoc"
     }
   ],
+  "members": {
+    "Menu": {
+      "props": [
+        "align",
+        "children",
+        "className",
+        "classNames",
+        "closeOnSelect",
+        "defaultOpen",
+        "gap",
+        "id",
+        "label",
+        "localeText",
+        "onOpenChange",
+        "open",
+        "ref",
+        "side",
+        "style",
+        "trigger"
+      ],
+      "required": [
+        "children",
+        "trigger"
+      ]
+    },
+    "MenuCheckboxItem": {
+      "props": [
+        "checked",
+        "children",
+        "className",
+        "closeOnSelect",
+        "destructive",
+        "disabled",
+        "icon",
+        "onCheckedChange",
+        "shortcut"
+      ],
+      "required": [
+        "children"
+      ],
+      "types": {
+        "closeOnSelect": {
+          "default": false,
+          "description": "Default false: toggling several options in a row is the usual case."
+        },
+        "icon": {
+          "description": "Drawn before the label, at the size of the text."
+        }
+      }
+    },
+    "MenuGroup": {
+      "props": [
+        "children",
+        "className",
+        "label"
+      ],
+      "required": [
+        "children"
+      ],
+      "types": {
+        "label": {
+          "type": "other",
+          "typeText": "ReactNode",
+          "description": null
+        }
+      }
+    },
+    "MenuItem": {
+      "props": [
+        "children",
+        "className",
+        "closeOnSelect",
+        "destructive",
+        "disabled",
+        "icon",
+        "onSelect",
+        "shortcut"
+      ],
+      "required": [
+        "children"
+      ],
+      "types": {
+        "closeOnSelect": {
+          "description": "Keep the menu open after choosing. Defaults to the Menu's `closeOnSelect`."
+        },
+        "icon": {
+          "description": "Drawn before the label, at the size of the text."
+        }
+      }
+    },
+    "MenuRadioGroup": {
+      "props": [
+        "children",
+        "className",
+        "label",
+        "onValueChange",
+        "value"
+      ],
+      "required": [
+        "children"
+      ],
+      "types": {
+        "label": {
+          "type": "other",
+          "typeText": "ReactNode",
+          "description": "Names the group, and is shown above it when it is a string."
+        }
+      }
+    },
+    "MenuRadioItem": {
+      "props": [
+        "children",
+        "className",
+        "closeOnSelect",
+        "destructive",
+        "disabled",
+        "icon",
+        "shortcut",
+        "value"
+      ],
+      "required": [
+        "children",
+        "value"
+      ],
+      "types": {
+        "closeOnSelect": {
+          "default": false,
+          "description": "Default false, so a list of choices can be tried without reopening."
+        },
+        "icon": {
+          "description": "Drawn before the label, at the size of the text."
+        },
+        "value": {
+          "typeText": "string",
+          "description": null
+        }
+      }
+    },
+    "MenuSub": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "icon",
+        "label"
+      ],
+      "required": [
+        "children",
+        "label"
+      ],
+      "types": {
+        "label": {
+          "type": "other",
+          "typeText": "ReactNode",
+          "description": "The label of the item that opens the submenu."
+        }
+      }
+    }
+  },
   "events": [
     {
       "name": "onCheckedChange",

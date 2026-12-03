@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { compactContract, diffContracts, threeWay, acceptedNames } = require("../contract.cjs");
+const { compactContract, diffContracts, threeWay, acceptedNames, lostFor } = require("../contract.cjs");
 
 type Prop = { name: string; typeText?: string; required?: boolean; origin?: string; values?: string[]; default?: string };
 const passport = (props: Prop[], extra: Record<string, unknown> = {}) => ({
@@ -130,5 +130,28 @@ describe("acceptedNames", () => {
   it("covers props and handlers", () => {
     const c = compactContract(passport([{ name: "size" }], { events: [{ name: "onClick", signature: "() => void" }] }));
     expect([...acceptedNames(c)].sort()).toEqual(["onClick", "size"]);
+  });
+});
+
+describe("lostFor", () => {
+  const card = (cardProps: string[], statProps: string[]) =>
+    compactContract(
+      passport(
+        [...new Set([...cardProps, ...statProps])].map((name) => ({ name })),
+        { members: { Card: { props: cardProps, required: [] }, Stat: { props: statProps, required: [] } } },
+      ),
+    );
+
+  it("finds a prop one component loses while another in the folder keeps it", () => {
+    const mine = card(["icon", "variant"], ["icon", "label"]);
+    const theirs = card(["variant"], ["icon", "label"]);
+    expect([...lostFor(mine, theirs, "Card")]).toEqual(["icon"]);
+    expect([...lostFor(mine, theirs, "Stat")]).toEqual([]);
+  });
+
+  it("falls back to the whole folder when a side has no members", () => {
+    const mine = compactContract(passport([{ name: "icon" }, { name: "variant" }]));
+    const theirs = compactContract(passport([{ name: "variant" }]));
+    expect([...lostFor(mine, theirs, "Button")]).toEqual(["icon"]);
   });
 });

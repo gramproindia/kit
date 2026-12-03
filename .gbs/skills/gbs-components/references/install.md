@@ -94,6 +94,11 @@ different location, so the CLI writes one copy per agent from the same source:
 `--for claude,codex` narrows it; `--for none` writes only `.gbs/`. Switching
 targets removes the adapters you dropped.
 
+The skill attaches to `src/`, `app/`, `components/` and `pages/` at any depth
+(`apps/web/src` included). For other layouts, `--paths "apps/web/**/*.tsx"`
+sets the globs instead of editing the managed files; updates keep them, and
+`--paths default` resets.
+
 Re-running updates everything. A file edited since the CLI wrote it is never
 replaced without `--force`, tracked by sha256 in `.gbs/.install-manifest.json`.
 `AGENTS.md` is the exception: the project owns that file, so only the marked

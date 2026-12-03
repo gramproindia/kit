@@ -129,6 +129,45 @@ const NATIVE_NOTE =
 /** The parsed passport for a folder, from the index rather than from disk. */
 const passportOf = (folder) => catalogue().byFolder.get(folder).passport;
 
+/**
+ * The props one component of a folder takes.
+ *
+ * A passport's `props` is the union over every component in the folder:
+ * Card, CardHeader and Stat share one, so read whole it says Card takes
+ * `title` and requires `label`. `members` says which is whose. Returns null
+ * for an export the passport has no list for (CardBody, a context, a
+ * constant): nothing reliable can be said about its props, so they are not
+ * checked rather than checked against someone else's.
+ */
+function propsFor(passport, component) {
+  const all = passport.props || [];
+  const members = passport.members;
+  if (!members || typeof members !== "object") {
+    return { props: all, required: all.filter((x) => x.required).map((x) => x.name) };
+  }
+  const entry = members[component];
+  if (!entry) return null;
+  const own = new Set(entry.props);
+  const required = new Set(entry.required);
+  const types = entry.types || {};
+  const props = all
+    .filter((x) => own.has(x.name))
+    .map((x) => {
+      // This component's own type where it differs: null means "not for this one".
+      const prop = { ...x, ...(types[x.name] || {}), required: required.has(x.name) };
+      for (const key of Object.keys(prop)) if (prop[key] === null) delete prop[key];
+      return prop;
+    });
+  return { props, required: [...required] };
+}
+
+/** The component of a folder that a name refers to: "stat" is Stat, "card" is Card. */
+function memberNamed(passport, name) {
+  const wanted = spell(name);
+  const names = [passport.identity.component, ...(passport.identity.exports || [])];
+  return names.find((n) => spell(n) === wanted) || passport.identity.component;
+}
+
 /*
  * Most passports carry no `purpose`, so the README's opening line stands in.
  * It is the sentence a human wrote about what the component is for, which is
@@ -218,15 +257,29 @@ function getComponent(name, requested) {
   if (platform === "native" && !platforms.includes("native")) {
     return { error: `${p.identity.component} is not available on native yet.`, platforms };
   }
+  const component = memberNamed(p, name);
+  const own = propsFor(p, component);
+  const ownByName = new Map((own ? own.props : []).map((prop) => [prop.name, prop]));
+  // The folder's other components, each with its own props: get_component <Name>.
+  const siblings = Object.keys(p.members || {}).filter((member) => member !== component);
+  const notes = [
+    ...(platform === "native" ? [NATIVE_NOTE] : []),
+    ...(own
+      ? []
+      : [`${component} has no props interface of its own in the passport. Read get_example for how it is used.`]),
+    ...(own && siblings.length
+      ? [`These are ${component}'s props only. ${siblings.join(", ")} ${siblings.length === 1 ? "is" : "are"} in the same folder with props of ${siblings.length === 1 ? "its" : "their"} own: call get_component for ${siblings.length === 1 ? "it" : "each"}.`]
+      : []),
+  ];
   return {
-    component: p.identity.component,
+    component,
     folder,
     exports: p.identity.exports || [],
     importFrom: `@/component-lib/${folder}`,
     purpose: purposeOf(folder, p),
     platforms,
-    ...(platform === "native" ? { note: NATIVE_NOTE } : {}),
-    props: (p.props || []).map((prop) => ({
+    ...(notes.length ? { note: notes.join(" ") } : {}),
+    props: (own ? own.props : []).map((prop) => ({
       name: prop.name,
       type: prop.typeText || prop.type,
       values: prop.values,
@@ -234,9 +287,10 @@ function getComponent(name, requested) {
       default: prop.default,
       description: prop.description,
     })),
-    events: (p.events || []).map((e) => ({
+    events: (p.events || []).filter((e) => ownByName.has(e.name)).map((e) => ({
       name: e.name,
-      signature: e.signature,
+      // This component's own signature: DateRangePicker's onChange gets a range.
+      signature: ownByName.get(e.name).signature || e.signature,
       description: e.description,
     })),
     slots: p.slots || [],
@@ -423,21 +477,27 @@ function validateUsage(code, requested) {
   const known = new Map();
   for (const folder of componentFolders()) {
     const p = passportOf(folder);
-    const props = new Set((p.props || []).map((x) => x.name));
-    for (const e of p.events || []) props.add(e.name);
-    const required = (p.props || []).filter((x) => x.required).map((x) => x.name);
     for (const exported of [p.identity.component, ...(p.identity.exports || [])]) {
-      known.set(exported, { folder, props, required, values: p.props || [] });
+      // Each component against its own props, not the folder's: Card is not Stat.
+      const own = propsFor(p, exported);
+      known.set(
+        exported,
+        own
+          ? { folder, props: new Set(own.props.map((x) => x.name)), required: own.required }
+          : { folder, props: null, required: [] },
+      );
     }
   }
 
   const issues = [];
   const used = [];
   // Shared with `doctor`, which scans whole projects with the same rules.
-  for (const { name, attrs } of jsxOpenings(source)) {
+  for (const { name, attrs, spread } of jsxOpenings(source)) {
     const entry = known.get(name);
     if (!entry) continue; // Not ours; the agent may compose with its own components.
     used.push({ component: name, props: attrs });
+    // No props list of its own (CardBody, a context): nothing reliable to check.
+    if (!entry.props) continue;
 
     for (const attr of attrs) {
       if (entry.props.has(attr)) continue;
@@ -462,8 +522,11 @@ function validateUsage(code, requested) {
       });
     }
 
-    for (const req of entry.required) {
-      if (!attrs.includes(req) && !/\{\s*\.\.\./.test(rawAttrs)) {
+    // A spread (`{...rest}`) can supply any prop, so a missing one is not reported.
+    // `children` is usually written between the tags rather than as an attribute.
+    if (!spread) {
+      for (const req of entry.required) {
+        if (req === "children" || attrs.includes(req)) continue;
         issues.push({ component: name, prop: req, problem: "required prop is missing" });
       }
     }

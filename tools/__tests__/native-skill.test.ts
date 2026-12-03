@@ -94,6 +94,33 @@ afterAll(() => {
   for (const dir of temp) rmSync(dir, { recursive: true, force: true });
 });
 
+describe("skill paths", () => {
+  it("attaches at any depth by default, so monorepo layouts are covered", () => {
+    const app = project({ dependencies: { react: "19.2.0" } });
+    expect(run(app, ["skill"]).code).toBe(0);
+    const claude = readFileSync(join(app, ".claude", "skills", "gbs-components", "SKILL.md"), "utf8");
+    expect(claude).toMatch(/^paths: .*"\*\*\/src\/\*\*\/\*\.tsx"/m);
+  }, 120000);
+
+  it("takes --paths, keeps them on update, and resets with default", () => {
+    const app = project({ dependencies: { react: "19.2.0" } });
+    const claudeFile = join(app, ".claude", "skills", "gbs-components", "SKILL.md");
+    expect(run(app, ["skill", "--paths", "apps/web/**/*.tsx, packages/ui/**/*.tsx"]).code).toBe(0);
+    const custom = 'paths: ["apps/web/**/*.tsx","packages/ui/**/*.tsx"]';
+    expect(readFileSync(claudeFile, "utf8")).toContain(custom);
+    expect(readFileSync(join(app, ".agents", "rules", "gbs-components.md"), "utf8")).toContain(
+      "apps/web/**/*.tsx, packages/ui/**/*.tsx",
+    );
+
+    // A plain update is not blocked as a local edit, and keeps them.
+    expect(run(app, ["skill"]).code).toBe(0);
+    expect(readFileSync(claudeFile, "utf8")).toContain(custom);
+
+    expect(run(app, ["skill", "--paths", "default"]).code).toBe(0);
+    expect(readFileSync(claudeFile, "utf8")).not.toContain("apps/web");
+  }, 120000);
+});
+
 describe("skill follows the platform", () => {
   it("installs gbs-native, and only it, in a React Native project", () => {
     const app = project({ dependencies: { expo: "~58.0.0" } });

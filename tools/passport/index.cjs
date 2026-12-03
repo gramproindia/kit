@@ -35,7 +35,7 @@ const readJson = (file) => {
 /** Stable key order + trailing newline, so writes are byte-identical run to run. */
 function serialise(passport) {
   const ORDER = [
-    "passportVersion", "identity", "source", "purpose", "props", "inherits", "events",
+    "passportVersion", "identity", "source", "purpose", "props", "members", "inherits", "events",
     "slots", "states", "accessibility", "composition", "operations", "intentDomains",
     "safeMutations", "examples", "coverage",
   ];

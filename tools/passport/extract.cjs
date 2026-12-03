@@ -435,6 +435,65 @@ function extractComponent(ts, program, checker, { name, dir, libRoot, libraryVer
     }
   }
 
+  /*
+   * Which component takes which prop. `props` is the union over every
+   * component in the folder (Card, CardHeader and Stat share one passport),
+   * so on its own it says Card takes `title` and requires `label` and
+   * `value`, which are CardHeader's and Stat's. Each `<Name>Props` interface
+   * gets its own list here, limited to the props recorded above.
+   */
+  const members = {};
+  for (const raw of exported) {
+    if (!componentPropsNames.has(raw.name)) continue;
+    const sym = deAlias(raw);
+    const decl = (sym.declarations ?? []).find(ts.isInterfaceDeclaration);
+    if (!decl) continue;
+    const type = checker.getDeclaredTypeOfSymbol(sym);
+    const member = raw.name.slice(0, -"Props".length);
+    const own = [];
+    const required = [];
+    /*
+     * Where this component's type for a prop differs from the union entry
+     * (which took the first declaration): CircularProgress's `size` is a
+     * number where Progress's is an enum, DateRangePicker's `onChange` gets
+     * a range. Only the differing fields are kept.
+     */
+    const types = {};
+    for (const p of checker.getPropertiesOfType(type)) {
+      const entry = props.get(p.name);
+      if (!entry) continue;
+      own.push(p.name);
+      if (!(p.flags & ts.SymbolFlags.Optional)) required.push(p.name);
+
+      const pDecl = p.declarations?.[0];
+      const shape = describeType(ts, checker, checker.getTypeOfSymbolAtLocation(p, pDecl ?? decl), pDecl ?? decl);
+      const def = defaults.get(`${member}.${p.name}`);
+      const diff = {};
+      if (shape.type !== entry.type) diff.type = shape.type;
+      for (const key of ["typeText", "signature"]) {
+        if (shape[key] !== entry[key]) diff[key] = shape[key] ?? null;
+      }
+      if (JSON.stringify(shape.values ?? null) !== JSON.stringify(entry.values ?? null)) {
+        diff.values = shape.values ?? null;
+      }
+      if (def !== undefined && def !== entry.default) diff.default = def;
+      // Only a description of its own: a derived one the union has, or none.
+      const description = jsDocOf(ts, p);
+      if (entry.descriptionOrigin === "jsdoc" && (description || undefined) !== entry.description) {
+        diff.description = description || null;
+      }
+      if (Object.keys(diff).length) types[p.name] = diff;
+    }
+    members[member] = {
+      props: own.sort(),
+      required: required.sort(),
+      ...(Object.keys(types).length
+        ? { types: Object.fromEntries(Object.keys(types).sort().map((name) => [name, types[name]])) }
+        : {}),
+    };
+  }
+  const memberNames = Object.keys(members).sort();
+
   const propList = [...props.values()].sort((a, b) => a.name.localeCompare(b.name));
   const events = propList
     .filter((p) => /^on[A-Z]/.test(p.name))
@@ -466,6 +525,10 @@ function extractComponent(ts, program, checker, { name, dir, libRoot, libraryVer
       ),
     },
     props: propList,
+    // Only where the folder has more than one component; one is the whole list.
+    ...(memberNames.length > 1
+      ? { members: Object.fromEntries(memberNames.map((member) => [member, members[member]])) }
+      : {}),
     ...(externalBases.size
       ? { inherits: [...externalBases.values()].sort((a, b) => a.from.localeCompare(b.from)) }
       : {}),
