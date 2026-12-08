@@ -46,6 +46,13 @@ density: compact 32, standard 40, comfortable 52), `headerHeight`, `loading`,
 Slots: `root`, `toolbar`, `viewport`, `header`, `headerCell`, `row`, `cell`,
 `pagination`.
 
+`autoHeight` grows the grid to fit its rows, and the page scrolls normally with
+the pointer over it. A copy installed before 2.9.6 blocks that in Chrome and
+Edge: in its `styles.css`, `.dg-viewport` has `overscroll-behavior: contain`,
+which should be `overscroll-behavior-x: contain`. Update with
+`npx @grampro/kit add DataGrid` (it refuses to overwrite local edits) or change
+that one line.
+
 ## Columns
 
 | Option | Purpose |

@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.9.6
+
+### Fixed
+
+- **The page scrolls when the pointer is over a DataGrid.** The grid's
+  scrolling area contained overscroll on both axes, and Chromium applies that
+  even when there is nothing to scroll. So over an `autoHeight` grid, or a
+  fixed-height one with too few rows to fill it, the mouse wheel did nothing
+  in Chrome and Edge. It now contains only horizontal overscroll, so a
+  sideways trackpad swipe still can't trigger the browser's back gesture.
+  Vertically, a grid with rows to scroll scrolls them first, then the page
+  continues, as any scrolling area does. If you copied the grid before this
+  release, the change is one line in `data-grid/styles.css`:
+  `overscroll-behavior: contain` on `.dg-viewport` becomes
+  `overscroll-behavior-x: contain`.
+
+### Agents
+
+- The skill's DataGrid reference says how `autoHeight` scrolls and how to spot
+  and fix an older copy of the grid, so an agent working in a project with one
+  can recognise the problem.
+
 ## 2.9.5
 
 Fixes to the MCP server and the agent skill, from a user report. Components

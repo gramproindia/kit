@@ -14,7 +14,7 @@
     ]
   },
   "source": {
-    "libraryVersion": "2.9.5",
+    "libraryVersion": "2.9.6",
     "files": [
       "agent/coerce.ts",
       "agent/contract.ts",
@@ -64,7 +64,7 @@
       "react/keyboard.ts",
       "react/locale.ts"
     ],
-    "sourceHash": "sha256:89063d80bd51858e6a136fa31c18ae47b9ca064ef2e161b14f97843f566679c4"
+    "sourceHash": "sha256:9507d9ebb4e3048d34c84af02f7fac7ed08739954fbc624a6a536bbb081155dd"
   },
   "purpose": "Display and operate on tabular data. Virtualized; holds its own sort, filter, search, selection, column and pagination state in an external store exposed through GridApi.",
   "props": [

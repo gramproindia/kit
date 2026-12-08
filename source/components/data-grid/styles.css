@@ -257,7 +257,15 @@
 .dg-viewport {
   position: relative;
   overflow: auto;
-  overscroll-behavior: contain;
+  /*
+   * Horizontal only. `overflow: auto` makes this a scroll container even when
+   * nothing overflows, and Chromium applies containment to it anyway, so
+   * vertical containment stopped the wheel reaching the page over an
+   * autoHeight grid, or a fixed-height one with too few rows to scroll.
+   * Sideways containment still keeps a trackpad swipe from turning into
+   * the browser's back gesture.
+   */
+  overscroll-behavior-x: contain;
   outline: none;
   scrollbar-width: var(--gbs-scrollbar-width, thin);
   scrollbar-color: var(--gbs-scrollbar-thumb, light-dark(#c4c4ca, #3f3f46))
