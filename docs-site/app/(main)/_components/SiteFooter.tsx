@@ -32,6 +32,9 @@ export function SiteFooter() {
           <a href={v2Config.github} target="_blank" rel="noopener noreferrer" className="hover:text-(--v2-fg)">
             GitHub
           </a>
+          <a href={v2Config.spikeDownload} title="Windows installer (.exe)" className="hover:text-(--v2-fg)">
+            Try Spike
+          </a>
         </div>
       </div>
     </footer>

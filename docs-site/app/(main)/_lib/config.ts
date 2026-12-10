@@ -31,6 +31,8 @@ export const v2Config = {
   figma: "https://www.figma.com/design/GTLm5L1yxSb7xWC8Ung3I6/Kit.gramproindia",
   bugReportHref:
     "https://github.com/gramproindia/kit/issues",
+  /** Spike's Windows installer, linked from the footer. Update with each build. */
+  spikeDownload: "https://kit-media-tutorial.imanandhu.in/Spike-Setup-0.1.0-b21.exe",
   /** Sidebar group order; groups not listed here are sorted after these. */
   groups: ["General", "Data", "Inputs", "Navigation", "Overlays", "Feedback", "Display"],
 };
